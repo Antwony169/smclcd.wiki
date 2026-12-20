@@ -19,7 +19,9 @@ Optional. The driver works with the panel's original firmware. Replacing it adds
 
 ## Install the tools
 
-As root, in the `smclcd-2.0.1` directory from the installation:
+On pfSense, the [installer](Install-on-pfSense) has already put them in place: `smclcd-flash`, its helper and the
+firmware 2.0.1. On Linux, or after an install by hand, run these as root in the `smclcd-2.0.2` directory from the
+installation:
 
 ```sh
 install -d -m 755 /usr/local/libexec /usr/local/share/smclcd

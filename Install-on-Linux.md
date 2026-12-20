@@ -7,8 +7,8 @@ Run these as root:
 
 ```sh
 apt install lcdproc
-curl -L https://github.com/Antwony169/smclcd/archive/refs/tags/v2.0.1.tar.gz | tar xz
-cd smclcd-2.0.1
+curl -L https://github.com/Antwony169/smclcd/archive/refs/tags/v2.0.2.tar.gz | tar xz
+cd smclcd-2.0.2
 
 install -m 644 prebuilt/linux-amd64/smclcd.so /usr/lib/x86_64-linux-gnu/lcdproc/smclcd.so
 install -m 644 linux/udev/60-smclcd.rules /etc/udev/rules.d/

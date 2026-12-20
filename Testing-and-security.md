@@ -2,7 +2,17 @@
 
 Only parts that have been tested and have passed a security review are published.
 
-## What was tested (version 2.0.1)
+## What was tested
+
+Version 2.0.2 adds the pfSense installer; the driver, the firmware tools and the panel firmware are the 2.0.1
+builds.
+
+- pfSense installer (2.0.2): unit tests (`tests/test-install.sh`, `tests/test-systempatches-log.sh`) under FreeBSD
+  sh and dash; install, update, uninstall and a fresh install on pfSense CE 2.7.2 with the panel (LCDd opened it
+  every time) and on CE 2.9.2; a bundle with one edited file is refused before anything changes; the download
+  steps in [Install on pfSense](Install-on-pfSense) checked under the console's shell.
+
+Version 2.0.1:
 
 - Factory firmware 1.2 and firmware 2.x panels; FreeBSD 15 and Ubuntu 24.04 builds of the module (from the
   0.5.9 release with these patches); `lcdproc-master.patch` applied and built on LCDproc master (e827e66) on
@@ -25,7 +35,10 @@ Only parts that have been tested and have passed a security review are published
 
 Reviewed on 2026-12-19: the whole driver (every function; an hour of fuzzing on FreeBSD and on Linux, static
 analysers, valgrind), the pfSense patch, the hot-plug helper (it runs as root) and rule, the Linux udev rule and
-the LCDproc build patches. Reviewed on 2026-12-20: the panel firmware and the flash tools (both in full).
+the LCDproc build patches. Reviewed on 2026-12-20: the panel firmware and the flash tools (both in full), and the
+pfSense installer (in full). The installer review found one low-severity problem, fixed before release: if the
+bundle's folder could not be written, the System Patches helper logged to a predictable file name in /tmp and
+could be made to append to another file through a planted link. Its logs now go to a new folder only root can use.
 
 Report security problems privately, through **Report a vulnerability** on the
 [Security tab](https://github.com/Antwony169/smclcd/security), not in a public issue.
